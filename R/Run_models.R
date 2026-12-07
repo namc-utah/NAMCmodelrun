@@ -353,7 +353,7 @@ message('PREDATOR does not need predictors')
   bugnew<-subset(bugnew,bugnew$SampleID %in% rownames(prednew))
   prednew<-subset(prednew,rownames(prednew) %in% bugnew$SampleID)
   #reorder them the same just in case model functions dont already do this
-  bugnew = bugnew[order(row.names(bugnew))];
+  bugnew = bugnew[order(row.names(bugnew)),];
   prednew = prednew[order(rownames(prednew)),];
 } else {bugnew<-subset(bugnew,rownames(bugnew) %in% rownames(prednew),drop=FALSE)
 prednew<-subset(prednew,rownames(prednew) %in% rownames(bugnew))
@@ -526,7 +526,7 @@ if (length(def_models$modelId[def_models$modelId %in% c(2,7,9,24,25,26,29,598)]=
   # ------------------------------
   #conductivity, tp, tn,temperature
 }else if (length(def_models$modelId[def_models$modelId %in% c(27:30,301:303)]==T)>=1) {
-  modelResults = as.data.frame(predict(ranfor.mod, prednew, type = "response"))# make sure prednew has sampleIds as the rows
+  modelResults = as.data.frame(stats::predict(ranfor.mod, prednew, type = "response"))# make sure prednew has sampleIds as the rows
 }else{
 
 }
@@ -650,6 +650,7 @@ if(nrow(modelResults)!=nrow(def_samples)){
 }
 finalResults=merge(modelResults,ModelApplicability_obj,by="sampleId")
 
+
 finalResults$IBI[is.na(finalResults$IBI)]<-0
 finalResults$OE[is.na(finalResults$OE)]<-0
 finalResults$MMI[is.na(finalResults$MMI)]<-0
@@ -751,7 +752,7 @@ if(modelID %in% 13:23){
 }
 
 
-finalResults$modelId<-modelID
+#finalResults$modelId<-modelID
 #names(finalResults)[1]<-'sampleId'
 finalResults$fixedCount<-ifelse(is.na(finalResults$fixedCount),0,finalResults$fixedCount)
 finalResults$notes=''
@@ -803,7 +804,10 @@ for (i in 1:nrow(finalResults) ){# need to add invasives and extra metrics to th
         api_endpoint = "setModelResult",
         sampleId = finalResults$sampleId[i],
         modelId = finalResults$modelId[i],
-        modelResult = finalResults$WQ[i],###need to fix....
+        oResult=finalResults$SC[i],
+        eResult=finalResults$E[i],
+        modelResult = finalResults$WQ[i],
+        fixedCount=finalResults$fixedCount[i],###need to fix....
         modelApplicability = finalResults$ModelApplicability[i]
       )
     }else{
