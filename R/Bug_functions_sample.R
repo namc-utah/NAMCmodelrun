@@ -206,8 +206,8 @@ OR_MMI_bug_export <- function(sampleIds){
   # sumTaxa = bugRaw2  %>%
   #   dplyr::group_by(sampleId, taxonomyId,scientificName) %>%
   #   dplyr::summarize(sumSplitCount = sum(splitCount))
-
-
+#OR_MMIbugs=read.csv("C://Users//andrew.caudillo.BUGLAB-I9//Box//NAMC//OEModeling//NAMC_Supported_OEmodels//Oregon//exporting updated ODEQ bug models//MMI final files from Shannon Nov 17 2026//Shannon_distilled.csv")
+#OR_MMIbugs=read.csv("C://Users//andrew.caudillo.BUGLAB-I9//Box//NAMC//OEModeling//NAMC_Supported_OEmodels//Oregon//exporting updated ODEQ bug models//bugnew_translation_224_261109.csv")
   # join that data together into a single dataframe
   #OR_MMIbugs=dplyr::left_join(bugRaw,sites, by='sampleId')
   #OR_MMIbugs=dplyr::left_join(OR_MMIbugs,sumTaxa,by=c('taxonomyId',"sampleId","scientificName"))
